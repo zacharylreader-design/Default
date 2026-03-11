@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Commercial Real Estate | ULI Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #002855;
+  --gold: #F5A623;
+  --blue: #0077C8;
+  --light-blue: #5BC2E7;
+  --white: #FFFFFF;
+  --light-gray: #F4F5F6;
+  --dark-gray: #333333;
+  --medium-gray: #6D6E71;
+  --sidebar-width: 260px;
+  --header-height: 60px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--dark-gray);
+  background: var(--light-gray);
+  overflow-x: hidden;
+}
+
+/* ============ PROGRESS BAR ============ */
+#progress-bar-container {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  z-index: 1000;
+}
+#progress-bar {
+  height: 100%;
+  background: var(--gold);
+  width: 0%;
+  transition: width 0.6s ease;
+}
+
+/* ============ TOP NAV ============ */
+#top-nav {
+  position: fixed;
+  top: 4px; left: 0; right: 0;
+  height: var(--header-height);
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 0;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+#top-nav .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  width: var(--sidebar-width);
+}
+#top-nav .nav-brand .uli-logo {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Merriweather', serif;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+}
+#top-nav .nav-brand span {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+#top-nav .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#top-nav .progress-label {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+}
+#top-nav .progress-pct {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+.btn-glossary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+  font-family: 'Roboto', sans-serif;
+}
+.btn-glossary:hover { background: var(--gold); color: var(--navy); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ============ SIDEBAR ============ */
+#sidebar {
+  position: fixed;
+  top: 64px; left: 0;
+  width: var(--sidebar-width);
+  bottom: 0;
+  background: var(--navy);
+  overflow-y: auto;
+  z-index: 998;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.3s ease;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+.sidebar-section-label {
+  padding: 16px 20px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.module-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  position: relative;
+}
+.module-nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  border-left-color: rgba(245,166,35,0.4);
+}
+.module-nav-item.active {
+  background: rgba(245,166,35,0.12);
+  border-left-color: var(--gold);
+}
+.module-nav-item .mod-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.module-nav-item.active .mod-num {
+  background: var(--gold);
+  color: var(--navy);
+}
+.module-nav-item.completed .mod-num {
+  background: #27ae60;
+  color: white;
+}
+.module-nav-item .mod-title {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.3;
+  flex: 1;
+}
+.module-nav-item.active .mod-title { color: var(--white); font-weight: 500; }
+.module-nav-item .check-icon {
+  width: 14px; height: 14px;
+  display: none;
+}
+.module-nav-item.completed .check-icon { display: block; }
+.check-icon::before {
+  content: "✓";
+  color: #27ae60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Final Exam nav item */
+.exam-nav-item {
+  margin: 16px 12px;
+  padding: 10px 14px;
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.exam-nav-item:hover { background: rgba(245,166,35,0.2); }
+.exam-nav-item span { color: var(--gold); font-size: 12px; font-weight: 500; }
+
+/* ============ MAIN CONTENT ============ */
+#main-content {
+  margin-left: var(--sidebar-width);
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+}
+
+/* ============ HERO ============ */
+#hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #003d7a 60%, #004f9f 100%);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: "";
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,194,231,0.08) 0%, transparent 70%);
+}
+#hero::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; left: 20%;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 24px;
+}
+.hero-badge span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.hero-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+#hero h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+#hero h1 span { color: var(--gold); }
+#hero p.subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+  max-width: 580px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+.hero-stat {
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+}
+.hero-stat .stat-num {
+  font-family: 'Merriweather', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+}
+.hero-stat .stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover {
+  background: #e09015;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+}
+.hero-meta {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-meta::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+
+/* Course overview cards */
+.course-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: white;
+  border-top: 3px solid var(--gold);
+}
+.overview-card {
+  padding: 28px 24px;
+  border-right: 1px solid #eee;
+  display: flex; align-items: center; gap: 14px;
+}
+.overview-card:last-child { border-right: none; }
+.overview-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(0,40,85,0.06);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.overview-card .ov-num {
+  font-family: 'Merriweather', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.overview-card .ov-label {
+  font-size: 12px;
+  color: var(--medium-gray);
+}
+
+/* ============ MODULE SECTIONS ============ */
+.module-section {
+  padding: 48px 60px;
+  border-bottom: 1px solid #e0e2e5;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.module-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.module-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.module-badge {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(245,166,35,0.3);
+}
+.module-title-block h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.module-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--medium-gray);
+}
+
+/* Learning Objectives */
+.objectives-box {
+  background: rgba(0,40,85,0.03);
+  border: 1px solid rgba(0,40,85,0.1);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+}
+.objectives-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.objectives-box h4::before {
+  content: "";
+  display: inline-block;
+  width: 16px; height: 2px;
+  background: var(--gold);
+}
+.objectives-box ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+.objectives-box ul li {
+  font-size: 13px;
+  color: var(--dark-gray);
+  display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.4;
+}
+.objectives-box ul li::before {
+  content: "→";
+  color: var(--gold);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0px;
+}
+
+/* Content sections */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.content-card {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.content-card h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.content-card p, .content-card li {
+  font-size: 14px;
+  color: var(--dark-gray);
+  line-height: 1.7;
+}
+.content-card ul { list-style: none; }
+.content-card ul li {
+  padding: 5px 0;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.content-card ul li::before {
+  content: "•";
+  color: var(--blue);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.content-full {
+  background: white;
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.content-full h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.content-full p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--dark-gray);
+  margin-bottom: 12px;
+}
+
+/* Key Terms */
+.key-terms {
+  border-left: 4px solid var(--navy);
+  background: rgba(0,40,85,0.025);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.key-terms h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.term-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.term-item {
+  background: white;
+  border-radius: 6px;
+  padding: 10px 14px;
+  border: 1px solid rgba(0,40,85,0.08);
+}
+.term-item .term-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+.term-item .term-def {
+  font-size: 12px;
+  color: var(--medium-gray);
+  line-height: 1.4;
+}
+
+/* Stat callouts */
+.stat-callout {
+  background: linear-gradient(135deg, var(--navy), #003d7a);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 24px;
+  flex-wrap: wrap;
+}
+.stat-callout .stat-item {
+  flex: 1; min-width: 140px;
+  text-align: center;
+}
+.stat-callout .stat-val {
+  font-family: 'Merriweather', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--gold);
+  display: block;
+}
+.stat-callout .stat-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+.stat-divider {
+  width: 1px; height: 50px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* Section heading with line */
+.section-heading {
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 32px 0 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* Property type cards */
+.prop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.prop-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.prop-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.prop-illustration {
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+}
+.prop-card-body { padding: 14px 16px; }
+.prop-card-body h4 {
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 4px;
+}
+.prop-card-body p {
+  font-size: 12px; color: var(--medium-gray); line-height: 1.4;
+}
+.prop-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* CSS Building Illustrations */
+.building-office {
+  background: linear-gradient(to bottom, #c8ddf0, #a8c4e0);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 0;
+}
+.building-office .bldg {
+  position: relative;
+  bottom: 0;
+}
+.b-tower {
+  width: 50px;
+  background: linear-gradient(to bottom, #002855, #0077C8);
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+}
+.b-tower::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    transparent, transparent 8px,
+    rgba(255,255,255,0.15) 8px, rgba(255,255,255,0.15) 9px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent, transparent 12px,
+    rgba(255,255,255,0.1) 12px, rgba(255,255,255,0.1) 13px
+  );
+}
+
+/* Lease flip cards */
+.flip-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.flip-card {
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.flip-card-front {
+  background: var(--navy);
+  color: white;
+  align-items: center;
+  text-align: center;
+}
+.flip-card-front .fc-title {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.flip-card-front .fc-subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+.flip-card-back {
+  background: white;
+  border: 2px solid var(--gold);
+  transform: rotateY(180deg);
+}
+.flip-card-back h4 {
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 10px;
+}
+.flip-card-back p {
+  font-size: 12px; color: var(--dark-gray); line-height: 1.5;
+}
+.flip-card-back ul {
+  list-style: none; margin-top: 8px;
+}
+.flip-card-back ul li {
+  font-size: 11px; color: var(--dark-gray);
+  padding: 2px 0;
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.flip-card-back ul li::before { content: "✓"; color: var(--gold); font-weight: 700; }
+
+/* ============ INTERACTIVE EXERCISES ============ */
+.exercise-box {
+  background: linear-gradient(135deg, rgba(0,40,85,0.03) 0%, rgba(0,119,200,0.03) 100%);
+  border: 1px solid rgba(0,119,200,0.15);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.exercise-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.exercise-icon {
+  width: 36px; height: 36px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+.exercise-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.exercise-header p {
+  font-size: 12px;
+  color: var(--medium-gray);
+  margin-top: 2px;
+}
+
+/* Drag and Drop */
+.dnd-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.drag-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drag-item {
+  background: white;
+  border: 2px solid #e0e2e5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px;
+  user-select: none;
+}
+.drag-item:active { cursor: grabbing; }
+.drag-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+.drag-item::before {
+  content: "⠿";
+  color: var(--medium-gray);
+  font-size: 16px;
+}
+.drop-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drop-zone {
+  background: rgba(0,40,85,0.02);
+  border: 2px dashed rgba(0,40,85,0.2);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-height: 50px;
+  display: flex; align-items: center;
+  transition: all 0.2s;
+  font-size: 12px;
+  color: var(--medium-gray);
+  gap: 10px;
+}
+.drop-zone.drag-over {
+  border-color: var(--blue);
+  background: rgba(0,119,200,0.05);
+}
+.drop-zone.correct {
+  border-color: #27ae60;
+  background: rgba(39,174,96,0.05);
+}
+.drop-zone.incorrect {
+  border-color: #e74c3c;
+  background: rgba(231,76,60,0.05);
+}
+.drop-zone-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 100px;
+}
+.dnd-check-btn {
+  margin-top: 14px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.2s;
+}
+.dnd-check-btn:hover { background: #005fa8; }
+.dnd-result {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+/* Cap Rate Calculator */
+.calculator-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.calc-inputs { }
+.calc-input-group {
+  margin-bottom: 16px;
+}
+.calc-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.calc-input-group input[type="range"] {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--blue) 0%, #e0e2e5 0%);
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 4px;
+}
+.calc-input-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,119,200,0.4);
+}
+.calc-input-group .range-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.calc-result {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+}
+.calc-result .result-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.calc-result .result-value {
+  font-family: 'Merriweather', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.calc-result .result-formula {
+  margin-top: 16px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: monospace;
+}
+
+/* Investment Calculator */
+.inv-calc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.inv-inputs { }
+.inv-group {
+  margin-bottom: 14px;
+}
+.inv-group label {
+  font-size: 12px; font-weight: 600; color: var(--navy);
+  display: block; margin-bottom: 5px;
+}
+.inv-group input[type="number"] {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--dark-gray);
+  font-family: 'Roboto', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.inv-group input:focus { border-color: var(--blue); }
+.inv-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.inv-result-card {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.inv-result-card.accent { background: var(--blue); }
+.inv-result-card .r-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.inv-result-card .r-val {
+  font-family: 'Merriweather', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.calc-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 11px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.2s;
+}
+.calc-btn:hover { background: #e09015; }
+
+/* Market Cycle Wheel */
+.cycle-wheel-container {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.wheel-svg-wrap {
+  flex-shrink: 0;
+  position: relative;
+}
+.cycle-info {
+  flex: 1;
+}
+.cycle-info h4 {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.cycle-info p {
+  font-size: 13px;
+  color: var(--dark-gray);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.cycle-info .indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.indicator-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px;
+  color: var(--dark-gray);
+}
+.indicator-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Capital Stack */
+.cap-stack-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.cap-stack-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cap-stack-layer {
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.cap-stack-layer::after {
+  content: attr(data-risk);
+  font-size: 10px;
+  opacity: 0.7;
+  font-style: italic;
+}
+.layer-senior { background: #e8f4e8; border: 2px solid #27ae60; }
+.layer-mezz { background: #e8f0fb; border: 2px solid var(--blue); }
+.layer-pref { background: #fff3e0; border: 2px solid var(--gold); }
+.layer-equity { background: #fde8e8; border: 2px solid #e74c3c; }
+.cap-stack-layer .layer-name {
+  font-size: 14px; font-weight: 700; color: var(--dark-gray);
+}
+.cap-stack-layer .layer-pct {
+  font-size: 13px; font-weight: 600; color: var(--medium-gray);
+}
+.cap-stack-layer input[type="range"] {
+  width: 100%;
+  margin-top: 6px;
+  height: 4px;
+  -webkit-appearance: none;
+  border-radius: 2px;
+  outline: none;
+}
+.cap-stack-layer input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cap-stack-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 260px;
+  gap: 3px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 8px;
+  padding: 12px;
+  position: relative;
+}
+.cap-stack-visual::before {
+  content: "PROPERTY VALUE";
+  position: absolute;
+  top: 8px; left: 0; right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--medium-gray);
+  letter-spacing: 1px;
+}
+.vis-layer {
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  transition: all 0.4s ease;
+  min-height: 12px;
+}
+.vis-senior { background: #27ae60; }
+.vis-mezz { background: var(--blue); }
+.vis-pref { background: var(--gold); color: var(--navy); }
+.vis-equity { background: #e74c3c; }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 20px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--blue));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -28px; top: 18px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.timeline-item h4 {
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 4px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.timeline-item p {
+  font-size: 12px; color: var(--medium-gray); line-height: 1.5;
+}
+.timeline-tag {
+  font-size: 10px;
+  background: rgba(0,119,200,0.1);
+  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ============ QUIZ ============ */
+.quiz-box {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  margin-bottom: 28px;
+}
+.quiz-box h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.quiz-box .quiz-subtitle {
+  font-size: 13px;
+  color: var(--medium-gray);
+  margin-bottom: 24px;
+}
+.quiz-question {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--light-gray);
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  transition: all 0.3s;
+}
+.quiz-question.correct-q { border-left-color: #27ae60; background: rgba(39,174,96,0.05); }
+.quiz-question.wrong-q { border-left-color: #e74c3c; background: rgba(231,76,60,0.05); }
+.quiz-question .q-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-gray);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: white;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--dark-gray);
+  transition: all 0.2s;
+  text-align: left;
+  font-family: 'Roboto', sans-serif;
+  width: 100%;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: rgba(0,119,200,0.03);
+}
+.quiz-option.selected {
+  border-color: var(--blue);
+  background: rgba(0,119,200,0.06);
+}
+.quiz-option.correct {
+  border-color: #27ae60;
+  background: rgba(39,174,96,0.08);
+  color: #1a7a43;
+}
+.quiz-option.wrong {
+  border-color: #e74c3c;
+  background: rgba(231,76,60,0.08);
+  color: #b93028;
+}
+.quiz-option .opt-indicator {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+}
+.quiz-option.selected .opt-indicator { border-color: var(--blue); background: var(--blue); color: white; }
+.quiz-option.correct .opt-indicator { border-color: #27ae60; background: #27ae60; color: white; }
+.quiz-option.wrong .opt-indicator { border-color: #e74c3c; background: #e74c3c; color: white; }
+.q-explanation {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--medium-gray);
+  background: rgba(0,0,0,0.03);
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: none;
+  line-height: 1.5;
+}
+.q-explanation.show { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.quiz-submit {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+.quiz-submit:hover { background: #003d7a; }
+.quiz-submit:disabled { background: var(--medium-gray); cursor: not-allowed; }
+.quiz-result {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.quiz-result.pass {
+  background: rgba(39,174,96,0.1);
+  border: 1px solid rgba(39,174,96,0.3);
+  color: #1a7a43;
+  display: block;
+}
+.quiz-result.fail {
+  background: rgba(231,76,60,0.1);
+  border: 1px solid rgba(231,76,60,0.3);
+  color: #b93028;
+  display: block;
+}
+
+/* Mark Complete */
+.mark-complete-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(39,174,96,0.06);
+  border: 1px solid rgba(39,174,96,0.2);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 8px;
+}
+.mark-complete-section p {
+  font-size: 13px;
+  color: var(--dark-gray);
+}
+.btn-complete {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-complete:hover { background: #219a52; }
+.btn-complete:disabled { background: var(--medium-gray); cursor: not-allowed; }
+.btn-complete.completed-state {
+  background: var(--medium-gray);
+  cursor: default;
+}
+
+/* ============ GLOSSARY PANEL ============ */
+#glossary-panel {
+  position: fixed;
+  top: 64px; right: 0; bottom: 0;
+  width: 340px;
+  background: white;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.12);
+  z-index: 997;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+#glossary-panel.open { transform: translateX(0); }
+.glossary-header {
+  background: var(--navy);
+  padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+}
+.glossary-header h3 {
+  color: white;
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+}
+.glossary-close {
+  background: none; border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+}
+.glossary-close:hover { color: white; }
+.glossary-search {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  position: sticky; top: 68px;
+  background: white;
+  z-index: 1;
+}
+.glossary-search input {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+  font-family: 'Roboto', sans-serif;
+}
+.glossary-search input:focus { border-color: var(--blue); }
+.glossary-letter-group { padding: 12px 16px 0; }
+.glossary-letter {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,40,85,0.1);
+  margin-bottom: 8px;
+}
+.glossary-term {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.glossary-term:last-child { border-bottom: none; }
+.glossary-term .gt-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+.glossary-term .gt-def {
+  font-size: 12px;
+  color: var(--medium-gray);
+  line-height: 1.5;
+}
+
+/* ============ FINAL EXAM ============ */
+#final-exam {
+  padding: 48px 60px;
+  display: none;
+}
+#final-exam.visible { display: block; }
+.exam-header-box {
+  background: linear-gradient(135deg, var(--navy), #003d7a);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-bottom: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.exam-header-box::before {
+  content: "";
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+}
+.exam-header-box h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 10px;
+}
+.exam-header-box p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+}
+.exam-rules {
+  display: flex; gap: 20px;
+  margin-top: 20px;
+  justify-content: center;
+}
+.exam-rule {
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  display: flex; align-items: center; gap: 6px;
+}
+.exam-rule strong { color: var(--gold); }
+
+/* Certificate */
+#certificate {
+  display: none;
+  background: white;
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+#certificate.show { display: block; animation: fadeIn 0.6s ease; }
+#certificate::before, #certificate::after {
+  content: "";
+  position: absolute;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+}
+#certificate::before {
+  top: -30px; left: -30px;
+  background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+}
+#certificate::after {
+  bottom: -30px; right: -30px;
+  background: radial-gradient(circle, rgba(0,40,85,0.1) 0%, transparent 70%);
+}
+.cert-top-border {
+  height: 4px;
+  background: linear-gradient(to right, var(--gold), var(--blue), var(--gold));
+  margin-bottom: 32px;
+}
+.cert-logo {
+  width: 60px; height: 60px;
+  background: var(--navy);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-family: 'Merriweather', serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--gold);
+}
+.cert-org {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--medium-gray);
+  margin-bottom: 24px;
+}
+.cert-presents {
+  font-size: 14px;
+  color: var(--medium-gray);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.cert-name {
+  font-family: 'Merriweather', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.cert-course {
+  font-size: 20px;
+  color: var(--dark-gray);
+  font-family: 'Merriweather', serif;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.cert-detail {
+  font-size: 14px;
+  color: var(--medium-gray);
+  margin-bottom: 32px;
+}
+.cert-score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--light-gray);
+  border-radius: 30px;
+  padding: 10px 24px;
+  margin-bottom: 32px;
+}
+.cert-score-badge .score-val {
+  font-family: 'Merriweather', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.cert-score-badge .score-label {
+  font-size: 12px;
+  color: var(--medium-gray);
+}
+.cert-sigs {
+  display: flex; justify-content: center; gap: 60px;
+  margin-top: 32px;
+}
+.cert-sig {
+  text-align: center;
+}
+.cert-sig .sig-line {
+  width: 120px; height: 1px;
+  background: var(--dark-gray);
+  margin: 0 auto 6px;
+}
+.cert-sig p {
+  font-size: 11px;
+  color: var(--medium-gray);
+}
+.cert-bottom-border {
+  height: 4px;
+  background: linear-gradient(to right, var(--gold), var(--blue), var(--gold));
+  margin-top: 32px;
+}
+
+/* ============ PROPERTY IDENTIFIER QUIZ ============ */
+.prop-quiz { margin-bottom: 20px; }
+.prop-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.prop-quiz-card {
+  border: 2px solid #e0e2e5;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.prop-quiz-card:hover { border-color: var(--blue); }
+.prop-quiz-card.selected { border-color: var(--blue); background: rgba(0,119,200,0.04); }
+.prop-quiz-card.correct-ans { border-color: #27ae60; background: rgba(39,174,96,0.06); }
+.prop-quiz-card.wrong-ans { border-color: #e74c3c; background: rgba(231,76,60,0.06); }
+.prop-quiz-card .pq-illus { height: 80px; }
+.prop-quiz-card .pq-label {
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark-gray);
+  text-align: center;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+  #sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  #main-content {
+    margin-left: 0;
+  }
+  .hamburger { display: flex; }
+  .module-section { padding: 32px 24px; }
+  #final-exam { padding: 32px 24px; }
+  #hero { padding: 48px 24px; }
+  #hero h1 { font-size: 28px; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .prop-grid { grid-template-columns: 1fr 1fr; }
+  .objectives-box ul { grid-template-columns: 1fr; }
+  .calculator-box { grid-template-columns: 1fr; }
+  .inv-calc { grid-template-columns: 1fr; }
+  .cap-stack-container { grid-template-columns: 1fr; }
+  .flip-cards { grid-template-columns: 1fr 1fr; }
+  .course-overview { grid-template-columns: 1fr 1fr; }
+  .cycle-wheel-container { flex-direction: column; }
+  .term-grid { grid-template-columns: 1fr; }
+  .dnd-container { grid-template-columns: 1fr; }
+  .exam-rules { flex-direction: column; align-items: center; }
+  .cert-sigs { gap: 30px; }
+}
+@media (max-width: 600px) {
+  .prop-grid { grid-template-columns: 1fr; }
+  .prop-quiz-grid { grid-template-columns: 1fr 1fr; }
+  .flip-cards { grid-template-columns: 1fr; }
+  .course-overview { grid-template-columns: 1fr; }
+  .overview-card { border-right: none; border-bottom: 1px solid #eee; }
+  .nav-brand span { display: none; }
+  #top-nav .progress-label { display: none; }
+  .stat-callout { flex-direction: column; }
+  .stat-divider { display: none; }
+}
+
+/* Sidebar overlay for mobile */
+#sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 990;
+}
+#sidebar-overlay.show { display: block; }
+
+/* Additional utility styles */
+.info-box {
+  background: rgba(91,194,231,0.08);
+  border: 1px solid rgba(91,194,231,0.3);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.info-box .info-icon {
+  width: 28px; height: 28px;
+  background: var(--light-blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.info-box p {
+  font-size: 13px;
+  color: var(--dark-gray);
+  line-height: 1.6;
+}
+.info-box strong { color: var(--navy); }
+
+/* Formula box */
+.formula-box {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.formula-box .formula-text {
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+.formula-box .formula-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 8px;
+}
+
+/* Comparison table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 20px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.compare-table th {
+  background: var(--navy);
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.compare-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--dark-gray);
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) td { background: var(--light-gray); }
+.td-green { color: #27ae60 !important; font-weight: 600; }
+.td-red { color: #e74c3c !important; font-weight: 600; }
+.td-gold { color: #c47e00 !important; font-weight: 600; }
+
+/* Number counter animation */
+.counter-num { display: inline; }
+</style>
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar-container"><div id="progress-bar"></div></div>
+
+<!-- Top Nav -->
+<nav id="top-nav">
+  <div class="nav-brand">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="uli-logo">ULI</div>
+    <span>ULI Learning</span>
+  </div>
+  <div class="nav-actions">
+    <span class="progress-label">Progress:</span>
+    <span class="progress-pct" id="progress-pct">0%</span>
+    <button class="btn-glossary" onclick="toggleGlossary()">Glossary</button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div class="sidebar-section-label">Course Modules</div>
+  <a class="module-nav-item active" onclick="scrollToModule(0)" id="nav-0">
+    <div class="mod-num">1</div>
+    <div class="mod-title">What Is Commercial Real Estate?</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(1)" id="nav-1">
+    <div class="mod-num">2</div>
+    <div class="mod-title">Property Types Deep Dive</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(2)" id="nav-2">
+    <div class="mod-num">3</div>
+    <div class="mod-title">Market Analysis</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(3)" id="nav-3">
+    <div class="mod-num">4</div>
+    <div class="mod-title">Valuation Methods</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(4)" id="nav-4">
+    <div class="mod-num">5</div>
+    <div class="mod-title">Leasing Fundamentals</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(5)" id="nav-5">
+    <div class="mod-num">6</div>
+    <div class="mod-title">CRE Finance &amp; Capital Stack</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(6)" id="nav-6">
+    <div class="mod-num">7</div>
+    <div class="mod-title">Investment Analysis</div>
+    <div class="check-icon"></div>
+  </a>
+  <a class="module-nav-item" onclick="scrollToModule(7)" id="nav-7">
+    <div class="mod-num">8</div>
+    <div class="mod-title">The Development Process</div>
+    <div class="check-icon"></div>
+  </a>
+  <div style="padding: 8px 12px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="exam-nav-item" onclick="showFinalExam()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="2" width="12" height="12" rx="2" stroke="#F5A623" stroke-width="1.5"/>
+        <line x1="5" y1="6" x2="11" y2="6" stroke="#F5A623" stroke-width="1.5"/>
+        <line x1="5" y1="8.5" x2="11" y2="8.5" stroke="#F5A623" stroke-width="1.5"/>
+        <line x1="5" y1="11" x2="8" y2="11" stroke="#F5A623" stroke-width="1.5"/>
+      </svg>
+      <span>Final Exam</span>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main id="main-content">
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-badge">
+    <div class="hero-dot"></div>
+    <span>ULI LEARNING &nbsp;•&nbsp; PROFESSIONAL CERTIFICATE COURSE</span>
+  </div>
+  <h1>Introduction to<br><span>Commercial Real Estate</span></h1>
+  <p class="subtitle">Master the fundamentals of CRE — from property types and market cycles to valuation, leasing, finance, and development.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-num"><span class="counter-num" data-target="20">0</span>T+</div>
+      <div class="stat-label">US CRE Market Value</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num"><span class="counter-num" data-target="5.9">0</span>M+</div>
+      <div class="stat-label">Commercial Buildings in US</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num"><span class="counter-num" data-target="8">0</span></div>
+      <div class="stat-label">Course Modules</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num"><span class="counter-num" data-target="40">0</span>+</div>
+      <div class="stat-label">Interactive Exercises</div>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="scrollToModule(0)">Start Learning</button>
+    <span class="hero-meta">Approx. 4–6 hours &nbsp;•&nbsp; Self-paced &nbsp;•&nbsp; Certificate upon completion</span>
+  </div>
+</section>
+
+<!-- Course Overview Strip -->
+<div class="course-overview">
+  <div class="overview-card">
+    <div class="overview-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="3" y="3" width="7" height="7" rx="1" fill="#002855"/>
+        <rect x="12" y="3" width="7" height="7" rx="1" fill="#0077C8"/>
+        <rect x="3" y="12" width="7" height="7" rx="1" fill="#5BC2E7"/>
+        <rect x="12" y="12" width="7" height="7" rx="1" fill="#F5A623"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ov-num">8</div>
+      <div class="ov-label">Core Modules</div>
+    </div>
+  </div>
+  <div class="overview-card">
+    <div class="overview-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="8" stroke="#002855" stroke-width="1.5"/>
+        <path d="M11 7V11L14 13" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ov-num">6 hrs</div>
+      <div class="ov-label">Estimated Time</div>
+    </div>
+  </div>
+  <div class="overview-card">
+    <div class="overview-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M4 17L8 13L12 15L18 8" stroke="#002855" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="18" cy="8" r="2" fill="#F5A623"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ov-num">8</div>
+      <div class="ov-label">Knowledge Quizzes</div>
+    </div>
+  </div>
+  <div class="overview-card">
+    <div class="overview-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="4" y="4" width="14" height="14" rx="2" stroke="#002855" stroke-width="1.5"/>
+        <path d="M8 11L10 13L14 9" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ov-num">Certificate</div>
+      <div class="ov-label">Upon Completion</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================
+     MODULE 1: What Is CRE?
+     ==================================== -->
+<section class="module-section" id="module-0">
+  <div class="module-header">
+    <div class="module-badge">1</div>
+    <div class="module-title-block">
+      <div class="module-label">Module 1</div>
+      <h2>What Is Commercial Real Estate?</h2>
+    </div>
+  </div>
+
+  <div class="objectives-box">
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Define commercial real estate and distinguish it from residential</li>
+      <li>Understand the scope and economic impact of CRE</li>
+      <li>Identify the five main property sectors</li>
+      <li>Recognize key stakeholders and their roles</li>
+    </ul>
+  </div>
+
+  <div class="stat-callout">
+    <div class="stat-item">
+      <span class="stat-val">$20T+</span>
+      <span class="stat-desc">US CRE market size</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-val">5.9M</span>
+      <span class="stat-desc">Commercial buildings in the US</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-val">$800B+</span>
+      <span class="stat-desc">Annual CRE transaction volume</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-val">40%</span>
+      <span class="stat-desc">Of all US energy consumption</span>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="3" y="8" width="14" height="10" rx="1" stroke="#002855" stroke-width="1.5"/>
+          <path d="M1 9L10 2L19 9" stroke="#002855" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="7" y="13" width="6" height="5" rx="0.5" fill="#F5A623"/>
+        </svg>
+        What Is CRE?
+      </h3>
+      <p>Commercial real estate (CRE) refers to any property used exclusively for business purposes or to generate income. Unlike residential real estate — which is used for living — CRE encompasses office buildings, retail centers, industrial warehouses, apartment complexes with 5+ units, hotels, and specialty properties.</p>
+      <p style="margin-top:10px;">The defining characteristic of CRE is its income-producing potential. Properties are valued based on the cash flows they generate rather than comparable home sales.</p>
+    </div>
+    <div class="content-card">
+      <h3>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="8" stroke="#002855" stroke-width="1.5"/>
+          <path d="M10 6V10L13 12" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        CRE vs. Residential
+      </h3>
+      <table class="compare-table" style="margin-bottom:0;">
+        <thead>
+          <tr><th>Characteristic</th><th>CRE</th><th>Residential</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Valuation</td><td class="td-green">Income-based</td><td>Comparables</td></tr>
+          <tr><td>Leases</td><td class="td-green">Commercial (years)</td><td>Residential (1yr)</td></tr>
+          <tr><td>Tenants</td><td class="td-green">Businesses</td><td>Individuals</td></tr>
+          <tr><td>Cap rates</td><td class="td-green">4–10%+</td><td>Gross yield</td></tr>
+          <tr><td>Due diligence</td><td class="td-green">Extensive</td><td>Standard</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="content-full">
+    <h3>Why CRE Matters to the Economy</h3>
+    <p>Commercial real estate is a cornerstone of the US economy — and the global one. It provides the physical infrastructure for virtually every business: offices where people work, warehouses where goods are stored, retail stores where consumers shop, and data centers that power the digital economy.</p>
+    <p>CRE directly employs millions of people in construction, property management, brokerage, lending, and investment. Indirectly, it supports every sector of the economy by providing the built environment in which commerce takes place.</p>
+    <div class="info-box">
+      <div class="info-icon">i</div>
+      <p><strong>Key insight:</strong> CRE makes up approximately 13% of US GDP when accounting for construction, property services, and related industries. Institutional investors — pension funds, insurance companies, REITs — hold CRE as a core asset class for income and inflation protection.</p>
+    </div>
+  </div>
+
+  <h3 class="section-heading">The 5 Major CRE Sectors</h3>
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-illustration" style="background: linear-gradient(180deg, #dce8f5 0%, #b8d4ed 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:0; gap:4px;">
+        <div style="width:30px; height:60px; background: linear-gradient(180deg, #002855, #0077C8); position:relative;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 7px,rgba(255,255,255,0.2) 7px,rgba(255,255,255,0.2) 8px),repeating-linear-gradient(90deg,transparent,transparent 9px,rgba(255,255,255,0.15) 9px,rgba(255,255,255,0.15) 10px);"></div>
+        </div>
+        <div style="width:44px; height:90px; background: linear-gradient(180deg, #003d7a, #0055a8); position:relative;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 7px,rgba(255,255,255,0.2) 7px,rgba(255,255,255,0.2) 8px),repeating-linear-gradient(90deg,transparent,transparent 9px,rgba(255,255,255,0.15) 9px,rgba(255,255,255,0.15) 10px);"></div>
+        </div>
+        <div style="width:30px; height:70px; background: linear-gradient(180deg, #004a8f, #0077C8); position:relative;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 7px,rgba(255,255,255,0.2) 7px,rgba(255,255,255,0.2) 8px),repeating-linear-gradient(90deg,transparent,transparent 9px,rgba(255,255,255,0.15) 9px,rgba(255,255,255,0.15) 10px);"></div>
+        </div>
+      </div>
+      <div class="prop-card-body">
+        <h4>Office</h4>
+        <p>Class A/B/C towers, suburban campuses, medical office. CBD and suburban markets.</p>
+        <span class="prop-tag" style="background:rgba(0,40,85,0.08);color:#002855;">Cap Rate: 5–8%</span>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-illustration" style="background: linear-gradient(180deg, #ffe8c8 0%, #ffd4a0 100%); display:flex; align-items:flex-end; justify-content:center; gap:2px; padding-bottom:0;">
+        <div style="width:100%; height:70px; background: #c8733a; position:relative; margin:0 10px;">
+          <div style="position:absolute;top:0;left:0;right:0;height:12px;background:#a85e2e;"></div>
+          <div style="position:absolute;bottom:0;left:10%;right:10%;height:55%;background:#d4845a; display:flex; gap:6px; padding:4px;">
+            <div style="flex:1;background:rgba(200,220,255,0.5);border:1px solid rgba(0,0,80,0.2);"></div>
+            <div style="flex:1;background:rgba(200,220,255,0.5);border:1px solid rgba(0,0,80,0.2);"></div>
+            <div style="flex:1;background:rgba(200,220,255,0.5);border:1px solid rgba(0,0,80,0.2);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card-body">
+        <h4>Retail</h4>
+        <p>Strip centers, power centers, enclosed malls, neighborhood centers, big-box.</p>
+        <span class="prop-tag" style="background:rgba(245,166,35,0.1);color:#8a5c00;">Cap Rate: 5–9%</span>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-illustration" style="background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:0;">
+        <div style="width:85%; height:75px; background: #5a6272; position:relative;">
+          <div style="position:absolute;top:0;left:0;right:0;height:8px;background:#4a5260;"></div>
+          <div style="position:absolute;bottom:0;left:5%;width:25%;height:70%;background:#444d5e;"></div>
+          <div style="position:absolute;bottom:0;left:35%;width:55%;height:50%;background:rgba(200,220,255,0.15);border-top:2px solid #3a4250;"></div>
+          <div style="position:absolute;top:15px;right:10px;width:30px;height:20px;background:#333b4a;border-radius:2px 2px 0 0;"></div>
+        </div>
+      </div>
+      <div class="prop-card-body">
+        <h4>Industrial</h4>
+        <p>Warehouses, distribution, flex, manufacturing, cold storage, data centers.</p>
+        <span class="prop-tag" style="background:rgba(0,119,200,0.08);color:#005a96;">Cap Rate: 4–7%</span>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-illustration" style="background: linear-gradient(180deg, #d8efd8 0%, #b8ddb8 100%); display:flex; align-items:flex-end; justify-content:center; gap:3px; padding-bottom:0;">
+        <div style="display:flex;align-items:flex-end;gap:2px;">
+          <div style="width:28px;height:80px;background:#4a7a4a;position:relative;">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 9px,rgba(255,255,255,0.2) 9px,rgba(255,255,255,0.2) 10px),repeating-linear-gradient(90deg,transparent,transparent 12px,rgba(255,255,255,0.15) 12px,rgba(255,255,255,0.15) 13px);"></div>
+          </div>
+          <div style="width:28px;height:90px;background:#3d6e3d;position:relative;">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 9px,rgba(255,255,255,0.2) 9px,rgba(255,255,255,0.2) 10px),repeating-linear-gradient(90deg,transparent,transparent 12px,rgba(255,255,255,0.15) 12px,rgba(255,255,255,0.15) 13px);"></div>
+          </div>
+          <div style="width:28px;height:75px;background:#4a7a4a;position:relative;">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 9px,rgba(255,255,255,0.2) 9px,rgba(255,255,255,0.2) 10px),repeating-linear-gradient(90deg,transparent,transparent 12px,rgba(255,255,255,0.15) 12px,rgba(255,255,255,0.15) 13px);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card-body">
+        <h4>Multifamily</h4>
+        <p>Garden-style, mid-rise, high-rise apartments, mixed-use residential, senior housing.</p>
+        <span class="prop-tag" style="background:rgba(91,194,231,0.1);color:#006a8a;">Cap Rate: 4–6.5%</span>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-illustration" style="background: linear-gradient(180deg, #f5e8d8 0%, #eacfb0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:0;">
+        <div style="width:70%; height:70px; background: #b8864a; position:relative;">
+          <div style="position:absolute;top:0;left:15%;right:15%;bottom:0;background:#c99055;"></div>
+          <div style="position:absolute;top:0;left:0;right:0;height:15px;background:#9a7040;clip-path:polygon(0 100%, 50% 0, 100% 100%);"></div>
+          <div style="position:absolute;bottom:0;left:35%;width:30%;height:55%;background:rgba(200,220,255,0.3);border:1px solid rgba(0,0,80,0.2);"></div>
+          <div style="position:absolute;top:18px;left:15%;width:20%;height:25%;background:rgba(200,220,255,0.3);border:1px solid rgba(0,0,80,0.15);"></div>
+          <div style="position:absolute;top:18px;right:15%;width:20%;height:25%;background:rgba(200,220,255,0.3);border:1px solid rgba(0,0,80,0.15);"></div>
+        </div>
+      </div>
+      <div class="prop-card-body">
+        <h4>Hospitality</h4>
+        <p>Hotels, resorts, extended stay, branded and independent properties, motels.</p>
+        <span class="prop-tag" style="background:rgba(39,174,96,0.08);color:#1a7a43;">Cap Rate: 6–10%</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-heading">Key Stakeholders</h3>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Who Participates in CRE?</h3>
+      <ul>
+        <li><strong>Owners/Investors</strong> — Provide capital, own assets, seek returns</li>
+        <li><strong>Tenants</strong> — Occupy space and pay rent; drive demand</li>
+        <li><strong>Brokers</strong> — Facilitate leasing and sales transactions</li>
+        <li><strong>Lenders</strong> — Provide debt financing (banks, CMBS, life cos.)</li>
+        <li><strong>Developers</strong> — Create new supply through ground-up construction</li>
+        <li><strong>Property Managers</strong> — Operate and maintain assets day-to-day</li>
+        <li><strong>Appraisers</strong> — Estimate value for lending and transactions</li>
+        <li><strong>Government</strong> — Regulate land use, zoning, permitting</li>
+      </ul>
+    </div>
+    <div class="content-card">
+      <h3>The CRE Ecosystem</h3>
+      <p>Commercial real estate is an ecosystem where each stakeholder plays an interdependent role. Developers create supply; tenants create demand; lenders provide capital; brokers connect parties; and investors provide equity — while government sets the rules of the game.</p>
+      <div class="info-box" style="margin-top:14px;margin-bottom:0;">
+        <div class="info-icon">!</div>
+        <p>Understanding stakeholder motivations is key: <strong>each party has different risk tolerances, return expectations, and time horizons</strong> that shape how they interact with the market.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DND Exercise -->
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-icon">D</div>
+      <div>
+        <h3>Stakeholder Matching Exercise</h3>
+        <p>Drag each stakeholder to their primary role in the CRE ecosystem</p>
+      </div>
+    </div>
+    <div class="dnd-container" id="dnd-m1">
+      <div class="drag-items" id="drag-pool-m1">
+        <div class="drag-item" draggable="true" data-id="broker" data-match="transaction">Broker</div>
+        <div class="drag-item" draggable="true" data-id="lender" data-match="capital">Lender</div>
+        <div class="drag-item" draggable="true" data-id="developer" data-match="supply">Developer</div>
+        <div class="drag-item" draggable="true" data-id="tenant" data-match="demand">Tenant</div>
+        <div class="drag-item" draggable="true" data-id="appraiser" data-match="value">Appraiser</div>
+        <div class="drag-item" draggable="true" data-id="propmanager" data-match="operations">Property Manager</div>
+      </div>
+      <div class="drop-zones">
+        <div class="drop-zone" data-accepts="transaction"><span class="drop-zone-label">Transaction Facilitation</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+        <div class="drop-zone" data-accepts="capital"><span class="drop-zone-label">Debt Capital</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+        <div class="drop-zone" data-accepts="supply"><span class="drop-zone-label">Creating New Supply</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+        <div class="drop-zone" data-accepts="demand"><span class="drop-zone-label">Driving Demand</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+        <div class="drop-zone" data-accepts="value"><span class="drop-zone-label">Property Valuation</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+        <div class="drop-zone" data-accepts="operations"><span class="drop-zone-label">Day-to-Day Operations</span><span style="color:#aaa;font-size:11px;">Drop here</span></div>
+      </div>
+    </div>
+    <button class="dnd-check-btn" onclick="checkDnD('m1')">Check Answers</button>
+    <div class="dnd-result" id="dnd-result-m1"></div>
+  </div>
+
+  <!-- Key Terms -->
+  <div class="key-terms">
+    <h4>Key Terms — Module 1</h4>
+    <div class="term-grid">
+      <div class="term-item">
+        <div class="term-name">Commercial Real Estate (CRE)</div>
+        <div class="term-def">Income-producing property used for business purposes, excluding owner-occupied single-family residential.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Net Operating Income (NOI)</div>
+        <div class="term-def">Gross income minus operating expenses; the primary measure of a property's income-producing ability.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Cap Rate</div>
+        <div class="term-def">Capitalization rate; NOI divided by property value. Reflects market yield expectations.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">REIT</div>
+        <div class="term-def">Real Estate Investment Trust; a company that owns income-producing real estate, providing public market access to CRE.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module 1 Quiz -->
+  <div class="quiz-box">
+    <h3>Knowledge Check — Module 1</h3>
+    <p class="quiz-subtitle">Answer all questions. You need 70% to mark this module complete.</p>
+    <div id="quiz-m1">
+      <div class="quiz-question" data-correct="b">
+        <div class="q-text">1. Which of the following BEST distinguishes commercial real estate from residential real estate?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m1',0)"><span class="opt-indicator"></span>CRE is always larger in physical size than residential properties</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m1',0)"><span class="opt-indicator"></span>CRE is valued based on income potential rather than comparable sales</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m1',0)"><span class="opt-indicator"></span>CRE properties are exclusively owned by corporations</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m1',0)"><span class="opt-indicator"></span>CRE always requires professional property management</button>
+        </div>
+        <div class="q-explanation">CRE is primarily distinguished by its income-producing nature and income-based valuation methodology (capitalization rates, DCF), as opposed to residential comparables approach.</div>
+      </div>
+      <div class="quiz-question" data-correct="c">
+        <div class="q-text">2. The US commercial real estate market is valued at approximately:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m1',1)"><span class="opt-indicator"></span>$2 trillion</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m1',1)"><span class="opt-indicator"></span>$10 trillion</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m1',1)"><span class="opt-indicator"></span>$20+ trillion</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m1',1)"><span class="opt-indicator"></span>$50 trillion</button>
+        </div>
+        <div class="q-explanation">The US CRE market is estimated at over $20 trillion, making it one of the largest asset classes in the world.</div>
+      </div>
+      <div class="quiz-question" data-correct="d">
+        <div class="q-text">3. Which stakeholder is primarily responsible for creating new property supply in a market?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m1',2)"><span class="opt-indicator"></span>Tenant</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m1',2)"><span class="opt-indicator"></span>Broker</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m1',2)"><span class="opt-indicator"></span>Lender</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m1',2)"><span class="opt-indicator"></span>Developer</button>
+        </div>
+        <div class="q-explanation">Developers create new supply by acquiring land, obtaining entitlements, financing construction, and delivering new buildings to market.</div>
+      </div>
+      <div class="quiz-question" data-correct="a">
+        <div class="q-text">4. Which CRE sector has historically had the LOWEST cap rates (highest valuations relative to income)?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m1',3)"><span class="opt-indicator"></span>Multifamily and Industrial</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m1',3)"><span class="opt-indicator"></span>Retail and Office</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m1',3)"><span class="opt-indicator"></span>Hospitality and Special Purpose</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m1',3)"><span class="opt-indicator"></span>All sectors trade at similar cap rates</button>
+        </div>
+        <div class="q-explanation">Multifamily and industrial have commanded the lowest cap rates (4–6.5%) due to strong fundamentals, favorable demand trends, and institutional preference for these sectors.</div>
+      </div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('quiz-m1','complete-m1')" id="submit-quiz-m1">Submit Answers</button>
+    <div class="quiz-result" id="result-quiz-m1"></div>
+  </div>
+
+  <div class="mark-complete-section">
+    <p>Completed all content and passed the quiz? Mark this module as complete.</p>
+    <button class="btn-complete" id="complete-m1" onclick="markComplete(0)" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      Mark Complete
+    </button>
+  </div>
+</section>
+
+<!-- ====================================
+     MODULE 2: Property Types Deep Dive
+     ==================================== -->
+<section class="module-section" id="module-1">
+  <div class="module-header">
+    <div class="module-badge">2</div>
+    <div class="module-title-block">
+      <div class="module-label">Module 2</div>
+      <h2>Property Types Deep Dive</h2>
+    </div>
+  </div>
+
+  <div class="objectives-box">
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Distinguish office building classes (A, B, C) and locations</li>
+      <li>Identify retail subtypes and their tenant mixes</li>
+      <li>Understand industrial property evolution including data centers</li>
+      <li>Recognize multifamily product types and hospitality segments</li>
+    </ul>
+  </div>
+
+  <h3 class="section-heading">Office</h3>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Building Classes</h3>
+      <ul>
+        <li><strong>Class A</strong> — Premier properties; newest construction, best locations, highest rents, institutional tenants</li>
+        <li><strong>Class B</strong> — Average buildings; functional but older or less-prime location; value-add potential</li>
+        <li><strong>Class C</strong> — Older vintage, functional obsolescence; lowest rents; repositioning or conversion candidates</li>
+      </ul>
+      <div class="info-box" style="margin-top:12px;margin-bottom:0;">
+        <div class="info-icon">i</div>
+        <p>Post-pandemic, Class A office in top CBDs remains resilient while Class B/C faces significant headwinds from remote work and obsolescence.</p>
+      </div>
+    </div>
+    <div class="content-card">
+      <h3>Location Types</h3>
+      <ul>
+        <li><strong>Central Business District (CBD)</strong> — Urban cores; highest density; access to transit and amenities</li>
+        <li><strong>Suburban</strong> — Campus-style; parking-centric; lower rents; auto-oriented</li>
+        <li><strong>Medical Office</strong> — Near hospitals; recession-resistant; growing sector with healthcare demand</li>
+        <li><strong>Life Sciences</strong> — Specialized labs; high fit-out costs; clustered in innovation hubs (Boston, Bay Area, SD)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="section-heading">Retail</h3>
+  <div class="content-full">
+    <h3>Retail Subtypes</h3>
+    <table class="compare-table">
+      <thead><tr><th>Type</th><th>Size (SF)</th><th>Anchor</th><th>Key Tenants</th></tr></thead>
+      <tbody>
+        <tr><td>Neighborhood Center</td><td>30K–150K</td><td>Grocery/Drug</td><td>Food, services, convenience</td></tr>
+        <tr><td>Community Center</td><td>100K–400K</td><td>Discount, grocery</td><td>Apparel, restaurants, services</td></tr>
+        <tr><td>Power Center</td><td>250K–600K</td><td>Big-box (Home Depot, Target)</td><td>Category killers, few small shops</td></tr>
+        <tr><td>Regional Mall</td><td>400K–800K</td><td>Dept. stores (2–3)</td><td>Fashion, food court, entertainment</td></tr>
+        <tr><td>Super Regional Mall</td><td>800K+</td><td>Dept. stores (3+)</td><td>Full fashion, dining, experiential</td></tr>
+        <tr><td>Strip Center</td><td>5K–30K</td><td>None (inline only)</td><td>Services, QSR, local retail</td></tr>
+        <tr><td>Lifestyle Center</td><td>150K–500K</td><td>Entertainment/dining</td><td>Upscale, open-air, experiential</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-heading">Industrial</h3>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Industrial Subtypes</h3>
+      <ul>
+        <li><strong>Bulk Warehouse</strong> — Large distribution; 100K–1M+ SF; high clear heights (36–40ft+)</li>
+        <li><strong>Flex Industrial</strong> — Mix of warehouse/office; smaller bay sizes; multi-tenant</li>
+        <li><strong>Manufacturing</strong> — Specialized equipment, heavy power, lower clear heights</li>
+        <li><strong>Cold Storage/Logistics</strong> — Temperature-controlled; food & pharma; highest costs</li>
+        <li><strong>Data Centers</strong> — Critical infrastructure; power-intensive; hyperscale or colocation</li>
+        <li><strong>Last-Mile</strong> — Urban infill; proximity to consumers; high demand from e-commerce</li>
+      </ul>
+    </div>
+    <div class="content-card">
+      <h3>Industrial Market Drivers</h3>
+      <p>Industrial has been the top-performing CRE sector over the past decade, driven by:</p>
+      <ul style="margin-top:10px;">
+        <li>E-commerce growth requiring 3x more logistics space than brick-and-mortar retail</li>
+        <li>Supply chain reshoring and nearshoring trends</li>
+        <li>Limited land availability in infill markets driving up rents</li>
+        <li>Data center demand from AI, cloud computing, streaming</li>
+      </ul>
+      <div class="formula-box" style="margin-top:14px;background:rgba(0,40,85,0.06);border-radius:6px;padding:12px;">
+        <div class="formula-text" style="color:#002855;font-size:14px;">Vacancy Rate ≈ 4–5% nationally (near record lows)</div>
+        <div class="formula-desc" style="color:#6D6E71;">Industrial remains the tightest major CRE sector</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-heading">Multifamily</h3>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Product Types</h3>
+      <ul>
+        <li><strong>Garden Apartments</strong> — 2–3 stories; suburban; surface parking; largest stock in US</li>
+        <li><strong>Mid-Rise</strong> — 4–8 stories; wrap or podium construction; urban/suburban</li>
+        <li><strong>High-Rise</strong> — 9+ floors; concrete/steel; urban cores; highest cost to build</li>
+        <li><strong>Mixed-Use</strong> — Residential over retail; transit-oriented; urban infill</li>
+        <li><strong>Senior Housing</strong> — Independent living, assisted living, memory care; healthcare-adjacent</li>
+        <li><strong>Student Housing</strong> — Near universities; high turnover; enrollment-driven demand</li>
+      </ul>
+    </div>
+    <div class="content-card">
+      <h3>Hospitality Segments</h3>
+      <ul>
+        <li><strong>Full-Service</strong> — F&B, conference, concierge; Marriott, Hilton, Hyatt flags</li>
+        <li><strong>Select-Service</strong> — Limited amenities; Courtyard, Hampton Inn; highest ROI segment</li>
+        <li><strong>Extended Stay</strong> — Week+ stays; kitchenettes; lower opex; Residence Inn model</li>
+        <li><strong>Independent/Boutique</strong> — Unique character; lifestyle-oriented; higher volatility</li>
+        <li><strong>Resort</strong> — Destination-driven; ADR and RevPAR vary by season</li>
+      </ul>
+      <div class="info-box" style="margin-top:12px;margin-bottom:0;">
+        <div class="info-icon">!</div>
+        <p>Hospitality is valued on <strong>Revenue Per Available Room (RevPAR)</strong> and EBITDA multiples, not just cap rates.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Type Identifier Quiz -->
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-icon">?</div>
+      <div>
+        <h3>Property Type Identifier</h3>
+        <p>Select the property type that matches each description</p>
+      </div>
+    </div>
+    <div id="prop-identifier">
+      <div class="prop-quiz" id="pq-1">
+        <p style="font-size:14px;font-weight:500;color:#333;margin-bottom:12px;">1. A 500,000 SF property with three department store anchors, an enclosed mall corridor, and a food court — serving a regional trade area of 20+ miles.</p>
+        <div class="prop-quiz-grid">
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-1','wrong')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#dce8f5,#b8d4ed);display:flex;align-items:flex-end;justify-content:center;">
+              <div style="width:40px;height:70px;background:linear-gradient(180deg,#002855,#0077C8);"></div>
+            </div>
+            <div class="pq-label">Office Tower</div>
+          </div>
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-1','correct')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#ffe8c8,#ffd4a0);display:flex;align-items:flex-end;justify-content:center;">
+              <div style="width:85%;height:55px;background:#c8733a;position:relative;">
+                <div style="position:absolute;top:0;left:0;right:0;height:8px;background:#a85e2e;"></div>
+                <div style="display:flex;gap:4px;padding:4px;position:absolute;bottom:0;left:5%;right:5%;top:10px;">
+                  <div style="flex:1;background:rgba(200,220,255,0.4);border:1px solid rgba(0,0,80,0.2);"></div>
+                  <div style="flex:1;background:rgba(200,220,255,0.4);border:1px solid rgba(0,0,80,0.2);"></div>
+                  <div style="flex:1;background:rgba(200,220,255,0.4);border:1px solid rgba(0,0,80,0.2);"></div>
+                  <div style="flex:1;background:rgba(200,220,255,0.4);border:1px solid rgba(0,0,80,0.2);"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pq-label">Regional Mall</div>
+          </div>
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-1','wrong')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#e8e8e8,#d0d0d0);display:flex;align-items:flex-end;justify-content:center;">
+              <div style="width:80%;height:60px;background:#5a6272;"></div>
+            </div>
+            <div class="pq-label">Industrial Warehouse</div>
+          </div>
+        </div>
+      </div>
+      <div class="prop-quiz" id="pq-2">
+        <p style="font-size:14px;font-weight:500;color:#333;margin-bottom:12px;">2. A 350,000 SF facility with 36-foot clear heights, dock-high loading, 60-foot truck courts, and proximity to a major interstate — recently leased to an e-commerce company.</p>
+        <div class="prop-quiz-grid">
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-2','wrong')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#d8efd8,#b8ddb8);display:flex;align-items:flex-end;justify-content:center;gap:2px;">
+              <div style="width:26px;height:75px;background:#4a7a4a;"></div>
+              <div style="width:26px;height:90px;background:#3d6e3d;"></div>
+              <div style="width:26px;height:65px;background:#4a7a4a;"></div>
+            </div>
+            <div class="pq-label">Multifamily</div>
+          </div>
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-2','wrong')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#f5e8d8,#eacfb0);display:flex;align-items:flex-end;justify-content:center;">
+              <div style="width:65%;height:60px;background:#b8864a;position:relative;">
+                <div style="position:absolute;top:0;left:0;right:0;height:12px;background:#9a7040;clip-path:polygon(0 100%,50% 0,100% 100%);"></div>
+              </div>
+            </div>
+            <div class="pq-label">Hospitality</div>
+          </div>
+          <div class="prop-quiz-card" onclick="selectPropAnswer(this,'pq-2','correct')">
+            <div class="pq-illus" style="background:linear-gradient(180deg,#e8e8e8,#d0d0d0);display:flex;align-items:flex-end;justify-content:center;">
+              <div style="width:82%;height:65px;background:#5a6272;position:relative;">
+                <div style="position:absolute;top:0;left:0;right:0;height:6px;background:#4a5260;"></div>
+                <div style="display:flex;gap:3px;position:absolute;bottom:0;left:5%;right:5%;top:10px;align-items:flex-end;">
+                  <div style="width:20px;height:35px;background:#444d5e;"></div>
+                  <div style="flex:1;height:25px;background:rgba(200,220,255,0.1);border-top:2px solid #3a4250;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pq-label">Bulk Distribution</div>
+          </div>
+        </div>
+      </div>
+      <div id="prop-id-result" style="display:none;margin-top:8px;font-size:14px;font-weight:600;"></div>
+    </div>
+  </div>
+
+  <!-- Key Terms -->
+  <div class="key-terms">
+    <h4>Key Terms — Module 2</h4>
+    <div class="term-grid">
+      <div class="term-item">
+        <div class="term-name">Class A/B/C</div>
+        <div class="term-def">Building quality classification based on age, condition, location, and amenities. A = premier, C = functional but dated.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Clear Height</div>
+        <div class="term-def">Usable interior height in a warehouse, measured to the lowest overhead obstruction. Key metric for industrial.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">RevPAR</div>
+        <div class="term-def">Revenue Per Available Room; key hospitality metric: Occupancy % × ADR (Average Daily Rate).</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Anchor Tenant</div>
+        <div class="term-def">A large, prominent tenant (e.g., grocery store, department store) that drives traffic to a retail center.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module 2 Quiz -->
+  <div class="quiz-box">
+    <h3>Knowledge Check — Module 2</h3>
+    <p class="quiz-subtitle">Answer all questions. Pass 70% to complete module.</p>
+    <div id="quiz-m2">
+      <div class="quiz-question" data-correct="b">
+        <div class="q-text">1. A Class A office building is BEST characterized as:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m2',0)"><span class="opt-indicator"></span>Any building constructed after 2000</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m2',0)"><span class="opt-indicator"></span>A premier property with best-in-class amenities, finishes, and location commanding top-of-market rents</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m2',0)"><span class="opt-indicator"></span>A building owned by a publicly traded REIT</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m2',0)"><span class="opt-indicator"></span>A building exceeding 500,000 SF</button>
+        </div>
+        <div class="q-explanation">Class A designation reflects quality, amenities, location, and tenant quality — not age or ownership structure alone. Class A buildings command premium rents from top-tier tenants.</div>
+      </div>
+      <div class="quiz-question" data-correct="c">
+        <div class="q-text">2. Which industrial property specification is MOST critical for bulk e-commerce distribution?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m2',1)"><span class="opt-indicator"></span>High office percentage (20%+)</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m2',1)"><span class="opt-indicator"></span>Class A finishes and lobby</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m2',1)"><span class="opt-indicator"></span>High clear heights (36ft+), dock doors, and large truck courts</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m2',1)"><span class="opt-indicator"></span>Proximity to CBD office clusters</button>
+        </div>
+        <div class="q-explanation">Modern e-commerce distribution requires high clear heights for racking, numerous dock-high loading doors, and deep truck courts to accommodate 53-foot trailers.</div>
+      </div>
+      <div class="quiz-question" data-correct="a">
+        <div class="q-text">3. A power center is PRIMARILY characterized by:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m2',2)"><span class="opt-indicator"></span>Multiple big-box category killers (Home Depot, Best Buy, Target) with minimal small shop space</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m2',2)"><span class="opt-indicator"></span>A single large department store anchor with fashion tenants</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m2',2)"><span class="opt-indicator"></span>An enclosed mall with climate-controlled corridors</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m2',2)"><span class="opt-indicator"></span>A grocery-anchored neighborhood center</button>
+        </div>
+        <div class="q-explanation">Power centers feature dominant "category killer" big-box retailers that dominate their merchandise category, typically in an open-air format with minimal in-line small shop tenants.</div>
+      </div>
+      <div class="quiz-question" data-correct="d">
+        <div class="q-text">4. RevPAR is a key metric in which property sector?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m2',3)"><span class="opt-indicator"></span>Office</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m2',3)"><span class="opt-indicator"></span>Industrial</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m2',3)"><span class="opt-indicator"></span>Multifamily</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m2',3)"><span class="opt-indicator"></span>Hospitality</button>
+        </div>
+        <div class="q-explanation">RevPAR (Revenue Per Available Room) is the primary performance metric for hotels, calculated as Occupancy Rate × Average Daily Rate (ADR).</div>
+      </div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('quiz-m2','complete-m1-2')" id="submit-quiz-m2">Submit Answers</button>
+    <div class="quiz-result" id="result-quiz-m2"></div>
+  </div>
+
+  <div class="mark-complete-section">
+    <p>Completed all content and passed the quiz? Mark this module as complete.</p>
+    <button class="btn-complete" id="complete-m1-2" onclick="markComplete(1)" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      Mark Complete
+    </button>
+  </div>
+</section>
+
+<!-- ====================================
+     MODULE 3: Market Analysis
+     ==================================== -->
+<section class="module-section" id="module-2">
+  <div class="module-header">
+    <div class="module-badge">3</div>
+    <div class="module-title-block">
+      <div class="module-label">Module 3</div>
+      <h2>Market Analysis</h2>
+    </div>
+  </div>
+
+  <div class="objectives-box">
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Apply supply and demand principles to CRE markets</li>
+      <li>Interpret vacancy rates and absorption metrics</li>
+      <li>Navigate the four phases of the real estate market cycle</li>
+      <li>Conduct basic submarket analysis for investment decisions</li>
+    </ul>
+  </div>
+
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Supply &amp; Demand Fundamentals</h3>
+      <p>CRE markets are shaped by the interplay of supply (available space) and demand (occupier needs). Unlike other markets, real estate supply responds slowly — construction takes 1–3+ years — creating cyclical imbalances.</p>
+      <ul style="margin-top:12px;">
+        <li><strong>Demand drivers</strong>: employment growth, household formation, GDP, e-commerce, demographics</li>
+        <li><strong>Supply drivers</strong>: construction costs, land availability, entitlements, financing conditions</li>
+        <li><strong>Market equilibrium</strong>: when supply matches demand, vacancy stabilizes at natural rate</li>
+      </ul>
+    </div>
+    <div class="content-card">
+      <h3>Vacancy &amp; Absorption</h3>
+      <ul>
+        <li><strong>Physical Vacancy</strong> — % of total space not physically occupied</li>
+        <li><strong>Economic Vacancy</strong> — % of potential revenue not being collected (includes below-market leases)</li>
+        <li><strong>Gross Absorption</strong> — Total space leased in a period (all transactions)</li>
+        <li><strong>Net Absorption</strong> — Change in occupied space; positive = market growing, negative = contracting</li>
+        <li><strong>Natural Vacancy Rate</strong> — Equilibrium vacancy where rents are stable (~5–8% depending on sector)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Market Cycle Wheel -->
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-icon">⟳</div>
+      <div>
+        <h3>Market Cycle Explorer</h3>
+        <p>Click each phase of the real estate cycle to learn more</p>
+      </div>
+    </div>
+    <div class="cycle-wheel-container">
+      <div class="wheel-svg-wrap">
+        <svg id="cycle-wheel" width="260" height="260" viewBox="0 0 260 260" style="cursor:pointer;display:block;">
+          <!-- Background circle -->
+          <circle cx="130" cy="130" r="115" fill="#f8f9fa" stroke="#e0e2e5" stroke-width="1"/>
+          <!-- Quadrant segments -->
+          <!-- Recovery: 0-90 degrees (top-right) -->
+          <path id="seg-recovery" d="M 130 130 L 130 15 A 115 115 0 0 1 245 130 Z" fill="#27ae60" opacity="0.7" stroke="white" stroke-width="2" onclick="showCyclePhase('recovery')" style="cursor:pointer;transition:opacity 0.2s;"/>
+          <!-- Expansion: 90-180 degrees (bottom-right) -->
+          <path id="seg-expansion" d="M 130 130 L 245 130 A 115 115 0 0 1 130 245 Z" fill="#0077C8" opacity="0.7" stroke="white" stroke-width="2" onclick="showCyclePhase('expansion')" style="cursor:pointer;transition:opacity 0.2s;"/>
+          <!-- Hypersupply: 180-270 degrees (bottom-left) -->
+          <path id="seg-hypersupply" d="M 130 130 L 130 245 A 115 115 0 0 1 15 130 Z" fill="#F5A623" opacity="0.7" stroke="white" stroke-width="2" onclick="showCyclePhase('hypersupply')" style="cursor:pointer;transition:opacity 0.2s;"/>
+          <!-- Recession: 270-360 degrees (top-left) -->
+          <path id="seg-recession" d="M 130 130 L 15 130 A 115 115 0 0 1 130 15 Z" fill="#e74c3c" opacity="0.7" stroke="white" stroke-width="2" onclick="showCyclePhase('recession')" style="cursor:pointer;transition:opacity 0.2s;"/>
+          <!-- Center circle -->
+          <circle cx="130" cy="130" r="45" fill="white" stroke="#e0e2e5" stroke-width="1"/>
+          <text x="130" y="124" text-anchor="middle" fill="#002855" font-size="10" font-weight="700" font-family="Roboto">MARKET</text>
+          <text x="130" y="138" text-anchor="middle" fill="#002855" font-size="10" font-weight="700" font-family="Roboto">CYCLE</text>
+          <!-- Labels -->
+          <text x="185" y="90" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="Roboto">RECOVERY</text>
+          <text x="190" y="185" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="Roboto">EXPANSION</text>
+          <text x="72" y="185" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="Roboto">HYPERSUPPLY</text>
+          <text x="72" y="90" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="Roboto">RECESSION</text>
+          <!-- Arrows around center -->
+          <path d="M 130 85 L 140 95 L 120 95 Z" fill="#002855" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="cycle-info" id="cycle-info">
+        <h4 id="cycle-phase-title" style="color:#002855;">Click a phase to explore</h4>
+        <p id="cycle-phase-desc" style="color:#6D6E71;">Select one of the four quadrants in the cycle wheel to learn about that phase of the real estate market cycle.</p>
+        <div class="indicators" id="cycle-indicators"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-full">
+    <h3>Submarket Analysis</h3>
+    <p>A submarket is a geographic subset of a metropolitan area that functions as a distinct market for real estate. Understanding submarket dynamics is essential for accurate underwriting and investment decisions.</p>
+    <div class="content-grid" style="margin-top:14px;margin-bottom:0;">
+      <div style="background:var(--light-gray);border-radius:8px;padding:16px;">
+        <h4 style="font-size:14px;color:var(--navy);margin-bottom:10px;">What to Analyze</h4>
+        <ul style="list-style:none;">
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Total inventory and pipeline</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Vacancy trends (12–24 month trajectory)</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Asking vs. effective rents</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Net absorption vs. completions</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Tenant demand drivers and employment base</li>
+        </ul>
+      </div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:16px;">
+        <h4 style="font-size:14px;color:var(--navy);margin-bottom:10px;">Key Data Sources</h4>
+        <ul style="list-style:none;">
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>CoStar, CBRE-EA, JLL Research</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>BLS employment data</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>US Census Bureau (population, households)</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Reis / MSCI Real Assets</li>
+          <li style="font-size:13px;padding:4px 0;display:flex;align-items:flex-start;gap:8px;"><span style="color:var(--gold);font-weight:700;">→</span>Local permit data (building departments)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-terms">
+    <h4>Key Terms — Module 3</h4>
+    <div class="term-grid">
+      <div class="term-item">
+        <div class="term-name">Net Absorption</div>
+        <div class="term-def">Change in occupied space over a period. Positive net absorption indicates growing demand; negative indicates contraction.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Vacancy Rate</div>
+        <div class="term-def">Percentage of total rentable area not occupied by a paying tenant. A key indicator of market health.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Market Cycle</div>
+        <div class="term-def">The recurring pattern of Recovery → Expansion → Hypersupply → Recession in real estate markets.</div>
+      </div>
+      <div class="term-item">
+        <div class="term-name">Submarket</div>
+        <div class="term-def">A defined geographic area within a metro that functions as a distinct unit for CRE supply, demand, and pricing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <h3>Knowledge Check — Module 3</h3>
+    <p class="quiz-subtitle">Answer all questions. Pass 70% to complete module.</p>
+    <div id="quiz-m3">
+      <div class="quiz-question" data-correct="b">
+        <div class="q-text">1. During the Expansion phase of the real estate cycle, which conditions are typically present?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m3',0)"><span class="opt-indicator"></span>High vacancy, declining rents, limited new construction</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m3',0)"><span class="opt-indicator"></span>Declining vacancy, rising rents, new construction beginning to ramp up</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m3',0)"><span class="opt-indicator"></span>Vacancy below equilibrium, oversupply just starting to emerge</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m3',0)"><span class="opt-indicator"></span>Negative net absorption with new deliveries still coming online</button>
+        </div>
+        <div class="q-explanation">Expansion is characterized by declining vacancy toward equilibrium, rising rents, and the start of new construction responding to demand. It follows Recovery and precedes Hypersupply.</div>
+      </div>
+      <div class="quiz-question" data-correct="c">
+        <div class="q-text">2. Positive net absorption means:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m3',1)"><span class="opt-indicator"></span>More space was delivered than in the prior period</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m3',1)"><span class="opt-indicator"></span>Asking rents increased year-over-year</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m3',1)"><span class="opt-indicator"></span>More space was occupied at the end of the period than at the beginning</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m3',1)"><span class="opt-indicator"></span>Cap rates compressed during the period</button>
+        </div>
+        <div class="q-explanation">Net absorption measures the change in occupied space. Positive net absorption means occupiers took more space than they vacated, indicating growing demand in the market.</div>
+      </div>
+      <div class="quiz-question" data-correct="a">
+        <div class="q-text">3. The Hypersupply phase is characterized by:</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-val="a" onclick="selectOption(this,'quiz-m3',2)"><span class="opt-indicator"></span>Vacancy rising above equilibrium as new deliveries exceed demand absorption</button>
+          <button class="quiz-option" data-val="b" onclick="selectOption(this,'quiz-m3',2)"><span class="opt-indicator"></span>Increasing rents and declining vacancy</button>
+          <button class="quiz-option" data-val="c" onclick="selectOption(this,'quiz-m3',2)"><span class="opt-indicator"></span>No new construction and high unemployment</button>
+          <button class="quiz-option" data-val="d" onclick="selectOption(this,'quiz-m3',2)"><span class="opt-indicator"></span>Maximum occupancy and peak rents</button>
+        </div>
+        <div class="q-explanation">Hypersupply occurs when construction deliveries outpace demand absorption, pushing vacancy above the natural rate and causing rent growth to slow or decline.</div>
+      </div>
+    </div>
+    <button class="quiz-submit" onclick="submitQuiz('quiz-m3','complete-m3')" id="submit-quiz-m3">Submit Answers</button>
+    <div class="quiz-result" id="result-quiz-m3"></div>
+  </div>
+
+  <div class="mark-complete-section">
+    <p>Completed all content and passed the quiz? Mark this module as complete.</p>
+    <button class="btn-complete" id="complete-m3" onclick="markComplete(2)" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      Mark Complete
+    </button>
+  </div>
+</section>
